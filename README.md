@@ -1,8 +1,14 @@
-# gitdroid-Homelab v1.6
+# gitdroid-Homelab v1.7
 
 gitdroid-Homelab 是个人离线云盘 + 工作台：运行在 Android 设备上的本地文件库，无需电脑、无需连接外网，即可在本机或局域网内浏览、预览和管理文件。
 
-v1.6 采用模块化组织：云盘、工作台、中央导入、预览与回收站等能力各自成模块，模块之间通过统一入口衔接。
+v1.7 延续模块化组织：云盘、工作台、中央导入、预览与回收站等能力各自成模块，模块之间通过统一入口衔接。
+
+## v1.7 要点
+
+- **流式解密导入**：`.micb` 加密包以流式方式解密并导入，边解密边写入云盘。
+- **阶梯限额**：单文件上限 100MB；单包 ≤79MB 时总限 1.5GB；80–100MB 时总限 500MB。
+- **回收站恢复修复**：修复回收站内容恢复的问题，删除内容可正常受控恢复。
 
 ## v1.6 要点
 
@@ -24,17 +30,54 @@ v1.6 采用模块化组织：云盘、工作台、中央导入、预览与回收
 | 预览 | 文件预览与打开路由，包括 PDF 自动路由 |
 | 回收站 | 删除内容的受控查看与恢复，受访问码保护 |
 
-## 安装
+## 使用方式
 
-1. 从本仓库 Release **v1.6** 下载 `gitdroid-Homelab.apk`。
-2. 在 Android 设备上安装并打开，按提示授予所需权限。
-3. 按应用界面提示使用访问码进入工作台。
-
-## 说明
-
-- 本仓库为公开仓库，APK 通过 Release 发布。
-- 个人数据以 `.micb` 加密包形式集中保存；请妥善保管访问码与加密包备份。
+1. 在 Android 设备上安装并打开应用。
+2. 输入访问码进入工作台。
+3. 在云盘中浏览、预览和管理本地文件；需要导入时通过中央导入统一导入，`.micb` 加密包将流式解密并直写云盘。
+4. 删除的内容进入回收站，在访问码保护下查看或恢复。
 
 ---
 
-gitdroid-Homelab v1.6 is a personal offline cloud drive and workspace for Android, organized into modules (cloud drive, workspace, central import, preview, and recycle bin). In v1.6, gaps in the unlimited module uniformly point to the central import entry, and importing a `.micb` encrypted package writes directly into the cloud drive. Data is consolidated in `.micb` encrypted packages, access is protected by an access code, and PDFs are routed automatically to a suitable preview.
+# gitdroid-Homelab v1.7 (English)
+
+gitdroid-Homelab is a personal offline cloud drive + workbench: a local file library running on an Android device. No computer and no internet connection are required to browse, preview, and manage files on the device or over the local network.
+
+v1.7 continues the modular organization: cloud drive, workbench, central import, preview, and recycle bin are separate modules connected through a unified entry point.
+
+## v1.7 Highlights
+
+- **Streaming decryption import**: `.micb` encrypted packages are decrypted and imported as a stream, written to the cloud drive while decrypting.
+- **Tiered limits**: per-file limit of 100MB; when a single package is ≤79MB, the total limit is 1.5GB; for 80–100MB, the total limit is 500MB.
+- **Recycle bin restore fix**: fixed restoring content from the recycle bin, so deleted content can be restored in a controlled way as expected.
+
+## v1.6 Highlights
+
+- **Modular design**: the app is split into modules by responsibility — the cloud drive handles file storage and browsing, the workbench is the daily entry point, central import receives all imports, preview handles opening and routing files, and the recycle bin handles controlled recovery of deleted content.
+- **Unlimited-module gaps unified into central import**: gaps from the unlimited module are no longer handled separately; they all point to the central import entry.
+- **`.micb` import writes directly to the cloud drive**: importing a `.micb` encrypted package writes its contents straight into the cloud drive, with no manual intermediate step.
+- **Data centralized in `.micb` encrypted packages**: personal data is kept together in `.micb` encrypted packages for offline storage and migration.
+- **Access-code mechanism**: an access code is required to enter the workbench; the recycle bin is likewise protected by the access code, so deleted content cannot be viewed or restored without it.
+- **PDF auto-routing**: PDFs are automatically routed to an appropriate preview.
+- **Offline-first**: personal offline cloud drive and workbench in one, with no dependence on cloud services.
+
+## Modules
+
+| Module | Responsibility |
+| --- | --- |
+| Cloud drive | Storage, browsing, and management of the local file library; `.micb` imports write directly here |
+| Workbench | Unified entry point for daily operations, protected by the access code |
+| Central import | Receives all imports; unlimited-module gaps all point here |
+| Preview | File preview and open-routing, including PDF auto-routing |
+| Recycle bin | Controlled viewing and recovery of deleted content, protected by the access code |
+
+## Usage
+
+1. Install and open the app on an Android device.
+2. Enter the access code to enter the workbench.
+3. Browse, preview, and manage local files in the cloud drive; use central import for imports — `.micb` encrypted packages are decrypted as a stream and written directly to the cloud drive.
+4. Deleted content goes to the recycle bin, where it can be viewed or restored under access-code protection.
+
+## License
+
+No open-source license is granted for this repository unless otherwise stated. All rights reserved. / 本仓库未授予开源许可（另有说明除外），保留所有权利。
