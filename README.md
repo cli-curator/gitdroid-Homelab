@@ -1,9 +1,20 @@
-# gitdroid-Homelab v2.3
+# gitdroid-Homelab v2.4
 
 [中文](#中文) · [English](#english)
+## v2.4 自适应版 / Adaptive
+- 双版本：主线v2.4 Latest附APK，Go版v2.4-go正式版附Go APK。
+- 自适应适配器自动路由五档：按设备与环境自动选档，无需手动选择，环境变化自动重路由。
+  - 蓝狐强制竖屏：Blue Fox界面锁定竖屏，避免横屏错位。
+  - Go适配器Go代码：Go版适配器由Go代码实现，与主线同步。
+  - EN: Mainline v2.4 Latest with APK; Go v2.4-go stable with Go APK.
+  - Adaptive adapter: five-tier auto-routing, no manual choice.
+  - Blue Fox: forced portrait.
+  - Go adapter in Go code, in sync with mainline.
+ 
 
-> **⚠️ v2.0 已封存，请勿安装：** v2.0 存在闪退问题，已封存（archived）。请改用当前版本 **v2.3**。
-> **⚠️ v2.0 is archived — do not install:** v2.0 crashes on launch and has been archived. Please use the current release, **v2.3**, instead.
+
+> **⚠️ v2.0 已封存，请勿安装：** v2.0 存在闪退问题，已封存（archived）。请改用当前版本 **v2.4**。
+> **⚠️ v2.0 is archived — do not install:** v2.0 crashes on launch and has been archived. Please use the current release, **v2.4**, instead.
 
 ## 中文
 
