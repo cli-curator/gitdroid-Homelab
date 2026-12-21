@@ -1,8 +1,17 @@
-# gitdroid-Homelab v1.8
+# gitdroid-Homelab v1.9
 
 gitdroid-Homelab 是个人离线云盘 + 工作台：运行在 Android 设备上的本地文件库，无需电脑、无需连接外网，即可在本机或局域网内浏览、预览和管理文件。
 
-v1.8 延续模块化组织：云盘、工作台、中央导入、预览与回收站等能力各自成模块，模块之间通过统一入口衔接。
+v1.9 延续模块化组织：云盘、工作台、中央导入、预览与回收站等能力各自成模块，模块之间通过统一入口衔接。
+
+## v1.9 要点
+
+- 云盘不限量：云盘不限量，不再受阶梯限额约束。
+
+- 分片合并与阶梯限额只在工作台仓库：分片合并与阶梯限额仅适用于工作台仓库，不适用于云盘。
+
+- v1.8 已封存归档：v1.8 已封存归档，当前版本为 v1.9。
+
 
 ## v1.8 要点
 
@@ -49,11 +58,17 @@ v1.8 延续模块化组织：云盘、工作台、中央导入、预览与回收
 
 ---
 
-# gitdroid-Homelab v1.8 (English)
+# gitdroid-Homelab v1.9 (English)
 
 gitdroid-Homelab is a personal offline cloud drive + workspace: a local file library running on an Android device. No computer and no internet connection are required to browse, preview, and manage files on the device or over the local network.
 
-v1.8 continues the modular organization: the cloud drive, workspace, central import, preview, and recycle bin are separate modules connected through a unified entry point.
+v1.9 continues the modular organization: the cloud drive, workspace, central import, preview, and recycle bin are separate modules connected through a unified entry point.
+
+## What's new in v1.9
+
+- Unlimited cloud drive: the cloud drive is unlimited and no longer subject to tiered quotas.
+- Shard merging and tiered quotas only in the workspace repository: shard merging and tiered quotas apply only to the workspace repository, not to the cloud drive.
+- v1.8 sealed and archived: v1.8 has been sealed and archived; the current version is v1.9.
 
 ## What's new in v1.8
 
