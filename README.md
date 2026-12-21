@@ -1,78 +1,56 @@
-# gitdroid-Homelab v2.3
+# gitdroid-Homelab v2.3-go（Go 版 / Go edition）
 
 [中文](#中文) · [English](#english)
 
-> **⚠️ v2.0 已封存，请勿安装：** v2.0 存在闪退问题，已封存（archived）。请改用当前版本 **v2.3**。
-> **⚠️ v2.0 is archived — do not install:** v2.0 crashes on launch and has been archived. Please use the current release, **v2.3**, instead.
+> **🧪 实验候选（experimental candidate）：** 本页是 `go` 分支的专属说明，不是主线版本说明。Go 版为实验候选构建，尚未替代主线；求稳请用主线 **v2.3**（Latest），尝鲜与验证 Go 服务端请用 **v2.3-go**。
+> **🧪 Experimental candidate:** This page describes the `go` branch only — it is not the mainline release. The Go edition is an experimental candidate and does not replace the mainline yet. For stability use mainline **v2.3** (Latest); to try and validate the Go server, use **v2.3-go**.
 
 ## 中文
 
-gitdroid-Homelab 是个人离线本地盘（Local Disk）+ 工作台：运行在 Android 设备上的本地文件库，无需电脑、无需连接外网，即可在本机或局域网内浏览、预览和管理文件。
+gitdroid-Homelab 是个人离线本地盘（Local Disk）+ 工作台：运行在 Android 设备上的本地文件库，无需电脑、无需连接外网，即可在本机或局域网内浏览、预览和管理文件。本分支（`go`）是其 **Go 版**：服务端以 Go 重写，并按模块化方式组织。
 
-v2.3 采用**模块化折中档**：核心能力保留在 APK 内，较重或按需使用的能力拆为 `.micb` 模块包随 Release 提供，按需导入，兼顾体积与完整功能。
+### Go 版要点
 
-### v2.3 要点
+- **服务端 Go 重写**：服务端代码位于 `server-go/`，以 Go 重新实现，目标是更轻的部署与更清晰的模块边界。
+- **模块化**：服务端按模块拆分（`server-go/modules/`），PDF 引擎等能力以模块形式组织（`server-go/modules/pdfengine/`），可独立演进、按需取舍。
+- **客户端**：Android 客户端位于 `server-go/android/`。
+- **实验候选定位**：v2.3-go 为实验候选版（pre-release），用于验证 Go 服务端与模块化结构，功能与稳定性仍在打磨，不作为主线推荐版。
+- **下载**：从 [v2.3-go Release](https://github.com/cli-curator/gitdroid-Homelab/releases/tag/v2.3-go) 下载 Go 版 APK `gitdroid-Homelab-go.apk`（约 4.8MB）。
+- **详细说明**：见本分支 [`README-go.md`](README-go.md)。
 
-- **当前版本为 v2.3**：请从 Releases 下载 v2.3 的 APK 安装，APK 约 **2.7MB**。
-- **模块化折中档**：核心 APK 瘦身，可选能力模块化，不用则不装，需要时再导入对应 `.micb` 模块包。
-- **MuPDF 模块化**：MuPDF（PDF 渲染）不再内置于 APK，改为独立模块包 `gitdroid-module-mupdf.micb`，需要 PDF 预览时导入。
-- **Monaco 瘦身**：Monaco 编辑器语言包拆出为 `gitdroid-module-monaco-langs.micb`，核心编辑器保留，语言支持按需导入。
-- **模块包随 Release 提供**：v2.3 Release 附 APK 与两个模块包（MuPDF、Monaco 语言包），导入 `.micb` 后内容自动分类到对应目录 / 文件夹。
-- **延续 v2.2 能力**：中英双语标签静态呈现、本地盘（Local Disk）不限量、分片合并精细识别（批处理每组 4 个，只在工作台进行）。
-- **v2.0 已封存，勿装**：v2.0 存在闪退问题，已封存，请勿下载或安装 v2.0。
+### 与主线的区别
 
-### 下载与安装
+| | 主线 v2.3（Latest） | Go 版 v2.3-go（本分支） |
+| --- | --- | --- |
+| 分支 | `main` | `go` |
+| 定位 | 正式推荐版 | 实验候选（pre-release） |
+| 服务端 | 主线实现 | **Go 重写**（`server-go/`） |
+| 模块化 | 模块化折中档：MuPDF、Monaco 语言包拆为 `.micb` 模块包按需导入 | 服务端模块化：`server-go/modules/`（含 PDF 引擎模块） |
+| APK | 约 2.7MB，另附 `.micb` 模块包 | `gitdroid-Homelab-go.apk`，约 4.8MB |
 
-1. 从 [Releases](https://github.com/cli-curator/gitdroid-Homelab/releases) 下载 v2.3 的 `gitdroid-Homelab.apk`（约 2.7MB）并安装。
-2. 按需下载模块包：需要 PDF 预览时导入 `gitdroid-module-mupdf.micb`；需要 Monaco 更多语言支持时导入 `gitdroid-module-monaco-langs.micb`。
-3. 在应用内通过中央导入导入 `.micb` 模块包，内容会自动分类。
-
-### 功能概览
-
-- **本地盘（Local Disk）**：原“云盘”改名为“本地盘”，文件保存在本机、离线可用，且不限量。
-- **工作台**：集中处理导入、分片合并等批处理任务。
-- **中央导入**：统一入口导入文件与 `.micb` 包，导入后自动分类。
-- **预览**：在本机或局域网内预览文件；PDF 预览由 MuPDF 模块提供，代码编辑由 Monaco 提供。
-- **回收站**：误删文件可回收恢复。
-- **中英双语**：界面标签中英双语静态呈现，不动态翻译，浏览与操作更流畅。
-
-### 说明
-
-本项目为个人备份 / 本地文件管理工具，数据保存在设备本地。请自行妥善备份重要文件。
-
----
+> 注：旧版 v2.0 存在闪退问题，已封存（archived），请勿安装。
 
 ## English
 
-gitdroid-Homelab is a personal offline Local Disk + workspace: a local file library running on an Android device. No computer and no internet connection are required — browse, preview and manage files on the device itself or over the local network.
+gitdroid-Homelab is a personal offline local disk + workspace: a local file library running on an Android device — no computer and no internet connection needed — for browsing, previewing and managing files on-device or over the LAN. This branch (`go`) is its **Go edition**: the server is rewritten in Go and organized in a modular way.
 
-v2.3 takes a **modular compromise** approach: core features stay in the APK, while heavier or optional capabilities ship as `.micb` module packages alongside the Release and are imported on demand, balancing size against completeness.
+### Go edition highlights
 
-### v2.3 highlights
+- **Server rewritten in Go**: the server lives in `server-go/`, reimplemented in Go for lighter deployment and clearer module boundaries.
+- **Modular design**: the server is split into modules (`server-go/modules/`); capabilities such as the PDF engine are organized as modules (`server-go/modules/pdfengine/`) that can evolve independently.
+- **Client**: the Android client lives in `server-go/android/`.
+- **Experimental candidate**: v2.3-go is an experimental candidate (pre-release) for validating the Go server and its modular structure. Features and stability are still being polished; it is not the recommended mainline build.
+- **Download**: get the Go-edition APK `gitdroid-Homelab-go.apk` (about 4.8 MB) from the [v2.3-go Release](https://github.com/cli-curator/gitdroid-Homelab/releases/tag/v2.3-go).
+- **Details**: see [`README-go.md`](README-go.md) on this branch.
 
-- **Current version: v2.3** — download the v2.3 APK from Releases; the APK is about **2.7MB**.
-- **Modular compromise tier**: a slim core APK with optional capabilities as modules — skip what you do not need, import a `.micb` module package when you do.
-- **MuPDF as a module**: MuPDF (PDF rendering) is no longer bundled in the APK; it ships as the separate `gitdroid-module-mupdf.micb` package. Import it when you need PDF preview.
-- **Slimmed Monaco**: Monaco editor language packs are split out into `gitdroid-module-monaco-langs.micb`; the core editor remains, language support is imported on demand.
-- **Module packages in the Release**: the v2.3 Release includes the APK plus both module packages (MuPDF and Monaco languages). Imported `.micb` content is automatically classified into the corresponding folders.
-- **Carried over from v2.2**: static bilingual (Chinese/English) labels, unlimited Local Disk, and fine-grained shard merging (batches of 4, in the workspace only).
-- **v2.0 is archived — do not install**: v2.0 crashes on launch and has been archived; do not download or install v2.0.
+### How it differs from the mainline
 
-### Download & install
+| | Mainline v2.3 (Latest) | Go edition v2.3-go (this branch) |
+| --- | --- | --- |
+| Branch | `main` | `go` |
+| Status | Recommended release | Experimental candidate (pre-release) |
+| Server | Mainline implementation | **Rewritten in Go** (`server-go/`) |
+| Modularity | Modular compromise: MuPDF and Monaco language packs ship as optional `.micb` module packs | Server-side modules: `server-go/modules/` (including the PDF engine module) |
+| APK | About 2.7 MB, plus `.micb` module packs | `gitdroid-Homelab-go.apk`, about 4.8 MB |
 
-1. Download `gitdroid-Homelab.apk` (about 2.7MB) for v2.3 from [Releases](https://github.com/cli-curator/gitdroid-Homelab/releases) and install it.
-2. Download module packages as needed: import `gitdroid-module-mupdf.micb` for PDF preview, and `gitdroid-module-monaco-langs.micb` for additional Monaco language support.
-3. Import `.micb` module packages through the central import in the app; content is classified automatically.
-
-### Features
-
-- **Local Disk**: formerly “cloud drive”, renamed to Local Disk — files live on the device, work offline, and are unlimited.
-- **Workspace**: central place for import, shard merging and other batch tasks.
-- **Central import**: one entry point for files and `.micb` packages, with automatic classification after import.
-- **Preview**: preview files on-device or over LAN; PDF preview is provided by the MuPDF module and code editing by Monaco.
-- **Recycle bin**: recover accidentally deleted files.
-- **Bilingual UI**: Chinese/English labels are rendered statically, with no dynamic translation, for smoother browsing and operation.
-
-### Notes
-
-This is a personal backup / local file management tool; data is stored locally on the device. Please keep your own backups of important files.
+> Note: the old v2.0 crashes on launch and has been archived — do not install it.
