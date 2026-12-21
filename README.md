@@ -1,98 +1,78 @@
-# gitdroid-Homelab v2.2
+# gitdroid-Homelab v2.3
 
 [中文](#中文) · [English](#english)
 
-> **⚠️ v2.0 已封存，请勿安装：** v2.0 存在闪退问题，已封存（archived）。请改用当前版本 **v2.2**。
-> **⚠️ v2.0 is archived — do not install:** v2.0 crashes on launch and has been archived. Please use the current release, **v2.2**, instead.
+> **⚠️ v2.0 已封存，请勿安装：** v2.0 存在闪退问题，已封存（archived）。请改用当前版本 **v2.3**。
+> **⚠️ v2.0 is archived — do not install:** v2.0 crashes on launch and has been archived. Please use the current release, **v2.3**, instead.
 
 ## 中文
 
 gitdroid-Homelab 是个人离线本地盘（Local Disk）+ 工作台：运行在 Android 设备上的本地文件库，无需电脑、无需连接外网，即可在本机或局域网内浏览、预览和管理文件。
 
-v2.2 延续模块化组织：本地盘、工作台、中央导入、预览与回收站等能力各自成模块，模块之间通过统一入口衔接。
+v2.3 采用**模块化折中档**：核心能力保留在 APK 内，较重或按需使用的能力拆为 `.micb` 模块包随 Release 提供，按需导入，兼顾体积与完整功能。
 
-### v2.2 要点
+### v2.3 要点
 
-- **当前版本为 v2.2**：请从 Releases 下载 v2.2 的 APK 安装。
-- **中英双语标签静态呈现**：界面标签以中英双语静态呈现，不再动态翻译，去除动态翻译带来的卡顿，浏览与操作更流畅。
+- **当前版本为 v2.3**：请从 Releases 下载 v2.3 的 APK 安装，APK 约 **2.7MB**。
+- **模块化折中档**：核心 APK 瘦身，可选能力模块化，不用则不装，需要时再导入对应 `.micb` 模块包。
+- **MuPDF 模块化**：MuPDF（PDF 渲染）不再内置于 APK，改为独立模块包 `gitdroid-module-mupdf.micb`，需要 PDF 预览时导入。
+- **Monaco 瘦身**：Monaco 编辑器语言包拆出为 `gitdroid-module-monaco-langs.micb`，核心编辑器保留，语言支持按需导入。
+- **模块包随 Release 提供**：v2.3 Release 附 APK 与两个模块包（MuPDF、Monaco 语言包），导入 `.micb` 后内容自动分类到对应目录 / 文件夹。
+- **延续 v2.2 能力**：中英双语标签静态呈现、本地盘（Local Disk）不限量、分片合并精细识别（批处理每组 4 个，只在工作台进行）。
 - **v2.0 已封存，勿装**：v2.0 存在闪退问题，已封存，请勿下载或安装 v2.0。
-- **云盘改名本地盘（Local Disk）**：原“云盘”正式改名为“本地盘 / Local Disk”，强调文件保存在本机、离线可用。
-- **分片合并精细识别**：分片合并采用更精细的识别方式；批处理每组 4 个，且只在工作台进行。
-- **`.micb` 导入自动分类**：导入 `.micb` 后，内容自动分类到对应目录 / 文件夹。
-- **本地盘不限量**：本地盘不限量，不再受阶梯限额约束。
 
-### 模块
+### 下载与安装
 
-- **本地盘（Local Disk）**：文件存储与浏览，不限量。
-- **工作台**：分片合并批处理（每组 4 个）在此进行。
-- **中央导入**：`.micb` 导入后自动分类。
-- **预览**：在局域网内浏览和预览文件。
-- **回收站**：删除内容先进入回收站。
+1. 从 [Releases](https://github.com/cli-curator/gitdroid-Homelab/releases) 下载 v2.3 的 `gitdroid-Homelab.apk`（约 2.7MB）并安装。
+2. 按需下载模块包：需要 PDF 预览时导入 `gitdroid-module-mupdf.micb`；需要 Monaco 更多语言支持时导入 `gitdroid-module-monaco-langs.micb`。
+3. 在应用内通过中央导入导入 `.micb` 模块包，内容会自动分类。
 
-### 下载
+### 功能概览
 
-- 最新版 APK：[v2.2 Release](https://github.com/cli-curator/gitdroid-Homelab/releases/tag/v2.2)
-- 全部版本：[Releases](https://github.com/cli-curator/gitdroid-Homelab/releases)
+- **本地盘（Local Disk）**：原“云盘”改名为“本地盘”，文件保存在本机、离线可用，且不限量。
+- **工作台**：集中处理导入、分片合并等批处理任务。
+- **中央导入**：统一入口导入文件与 `.micb` 包，导入后自动分类。
+- **预览**：在本机或局域网内预览文件；PDF 预览由 MuPDF 模块提供，代码编辑由 Monaco 提供。
+- **回收站**：误删文件可回收恢复。
+- **中英双语**：界面标签中英双语静态呈现，不动态翻译，浏览与操作更流畅。
 
-### 使用
+### 说明
 
-1. 从 Releases 下载当前版本 APK 并安装到 Android 设备。
-2. 打开应用，在本地盘（Local Disk）中浏览和管理文件。
-3. 需要局域网浏览时，在同一局域网内通过网页访问。
-4. 导入 `.micb` 后，内容将自动分类；分片合并请在工作台中按每组 4 个进行批处理。
-
-### 版本
-
-- **v2.2**：当前版本，中英双语标签静态呈现，去除动态翻译卡顿。
-- **v2.1**：上一版本，中英语言设置等。
-- **v2.0**：已封存（archived），存在闪退问题，请勿安装。
-- **v1.x**：早期版本。
+本项目为个人备份 / 本地文件管理工具，数据保存在设备本地。请自行妥善备份重要文件。
 
 ---
 
 ## English
 
-gitdroid-Homelab is a personal offline Local Disk + workspace: a local file library running on an Android device. No computer and no internet connection are required — browse, preview, and manage files on the device itself or over your local network.
+gitdroid-Homelab is a personal offline Local Disk + workspace: a local file library running on an Android device. No computer and no internet connection are required — browse, preview and manage files on the device itself or over the local network.
 
-v2.2 keeps the modular organization: Local Disk, workspace, central import, preview, and recycle bin are separate modules connected through a unified entry point.
+v2.3 takes a **modular compromise** approach: core features stay in the APK, while heavier or optional capabilities ship as `.micb` module packages alongside the Release and are imported on demand, balancing size against completeness.
 
-### What's new in v2.2
+### v2.3 highlights
 
-- **Current release is v2.2**: download the v2.2 APK from Releases.
-- **Static bilingual labels**: interface labels are presented statically in Chinese and English, with no dynamic translation, removing the lag caused by dynamic translation for smoother browsing and use.
+- **Current version: v2.3** — download the v2.3 APK from Releases; the APK is about **2.7MB**.
+- **Modular compromise tier**: a slim core APK with optional capabilities as modules — skip what you do not need, import a `.micb` module package when you do.
+- **MuPDF as a module**: MuPDF (PDF rendering) is no longer bundled in the APK; it ships as the separate `gitdroid-module-mupdf.micb` package. Import it when you need PDF preview.
+- **Slimmed Monaco**: Monaco editor language packs are split out into `gitdroid-module-monaco-langs.micb`; the core editor remains, language support is imported on demand.
+- **Module packages in the Release**: the v2.3 Release includes the APK plus both module packages (MuPDF and Monaco languages). Imported `.micb` content is automatically classified into the corresponding folders.
+- **Carried over from v2.2**: static bilingual (Chinese/English) labels, unlimited Local Disk, and fine-grained shard merging (batches of 4, in the workspace only).
 - **v2.0 is archived — do not install**: v2.0 crashes on launch and has been archived; do not download or install v2.0.
-- **“Cloud disk” renamed to Local Disk**: the former cloud disk is now Local Disk, emphasizing that files stay on the device and work offline.
-- **Finer shard-merge identification**: shard merging uses finer identification; batch processing runs in groups of 4, in the workspace only.
-- **`.micb` import auto-classification**: after importing a `.micb` file, its contents are automatically classified into the corresponding folders.
-- **Unlimited Local Disk**: Local Disk is unlimited, with no tiered quotas.
 
-### Modules
+### Download & install
 
-- **Local Disk**: file storage and browsing, unlimited.
-- **Workspace**: shard-merge batch processing (groups of 4) happens here.
-- **Central import**: `.micb` imports are auto-classified.
-- **Preview**: browse and preview files over the local network.
-- **Recycle bin**: deleted items go to the recycle bin first.
+1. Download `gitdroid-Homelab.apk` (about 2.7MB) for v2.3 from [Releases](https://github.com/cli-curator/gitdroid-Homelab/releases) and install it.
+2. Download module packages as needed: import `gitdroid-module-mupdf.micb` for PDF preview, and `gitdroid-module-monaco-langs.micb` for additional Monaco language support.
+3. Import `.micb` module packages through the central import in the app; content is classified automatically.
 
-### Download
+### Features
 
-- Latest APK: [v2.2 Release](https://github.com/cli-curator/gitdroid-Homelab/releases/tag/v2.2)
-- All releases: [Releases](https://github.com/cli-curator/gitdroid-Homelab/releases)
+- **Local Disk**: formerly “cloud drive”, renamed to Local Disk — files live on the device, work offline, and are unlimited.
+- **Workspace**: central place for import, shard merging and other batch tasks.
+- **Central import**: one entry point for files and `.micb` packages, with automatic classification after import.
+- **Preview**: preview files on-device or over LAN; PDF preview is provided by the MuPDF module and code editing by Monaco.
+- **Recycle bin**: recover accidentally deleted files.
+- **Bilingual UI**: Chinese/English labels are rendered statically, with no dynamic translation, for smoother browsing and operation.
 
-### Usage
+### Notes
 
-1. Download the current APK from Releases and install it on your Android device.
-2. Open the app and browse and manage files in Local Disk.
-3. For local-network browsing, open the web view from a device on the same network.
-4. Imported `.micb` contents are auto-classified; run shard-merge batch processing in the workspace, in groups of 4.
-
-### Versions
-
-- **v2.2**: current release — static Chinese/English bilingual labels, removing dynamic-translation lag.
-- **v2.1**: previous release, including Chinese/English language settings.
-- **v2.0**: archived; crashes on launch — do not install.
-- **v1.x**: earlier releases.
-
----
-
-最新版本 / Latest release: **v2.2** · https://github.com/cli-curator/gitdroid-Homelab/releases/tag/v2.2
+This is a personal backup / local file management tool; data is stored locally on the device. Please keep your own backups of important files.
