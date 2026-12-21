@@ -1,31 +1,25 @@
-# Android cloud
+# gitdroid-Homelab v1.5
 
-一个跑在 Android 手机上的本地文件库。不开电脑、不连外网，也能用手机浏览器浏览、预览、下载手机里的文件。
+gitdroid-Homelab 是个人离线云盘 + 工作台：运行在 Android 设备上的本地文件库，无需电脑、无需连接外网，即可在本机或局域网内浏览、预览和管理文件。
 
-## 特点
+## v1.5 要点
 
-- **内置 HTTP 服务**：手机开热点或接同一个 Wi-Fi，电脑/平板用浏览器打开即可
-- **动态访问码**：每次启动生成，只显示在 App 界面上
-- **加密存储**：AES-256-GCM，密钥留在应用私有目录
-- **离线快照**：服务器停止时，可用上次的访问码进入只读快照
-- **多格式预览**：PDF（双引擎）、图片、Office 文档、zip / 7z / tar.zst
-- **回收站与隐私空间**：删除先进回收站，隐私目录需每次输码
+- **数据集中 `.micb` 加密包**：个人数据集中收纳于 `.micb` 加密包，便于离线保存与迁移。
+- **访问码机制**：通过访问码进入工作台；回收站同样受访问码保护，删除内容不会被无码查看或恢复。
+- **PDF 自动路由**：打开 PDF 时自动路由到合适的预览方式。
+- **离线优先**：个人离线云盘与工作台一体，不依赖云端服务。
 
 ## 安装
 
-1. 下载 `Android-cloud-v9.3-发布版.apk`
-2. 安装后打开，按提示授予存储权限
-3. 界面会显示访问码与端口（默认 8088，备用 8089）
-4. 同网段设备浏览器访问 `http://手机IP:8088`
+1. 从本仓库 Release **v1.5** 下载 `gitdroid-Homelab.apk`。
+2. 在 Android 设备上安装并打开，按提示授予所需权限。
+3. 按应用界面提示使用访问码进入工作台。
 
 ## 说明
 
-- 个人备份工具：不连接云端，不上传任何数据
-- 发布版 9.3 不含内置资料；个人版 9.2 带一份本地清单
-- 界面显示版本号与安装包版本一致
-- MuPDF 以 WASM 形式内置，遵循 AGPL-3.0
+- 本仓库为私有仓库，仅供个人使用。
+- 个人数据以 `.micb` 加密包形式集中保存；请妥善保管访问码与加密包备份。
 
-## 版本
+---
 
-- **v9.3** —— 发布版
-- v9.2 —— 个人内置版
+gitdroid-Homelab v1.5 is a personal offline cloud drive and workspace for Android, with data consolidated in encrypted `.micb` packages, access-code protection (including the recycle bin), and automatic PDF routing.
