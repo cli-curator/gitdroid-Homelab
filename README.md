@@ -1,8 +1,14 @@
-# gitdroid-Homelab v1.7
+# gitdroid-Homelab v1.8
 
 gitdroid-Homelab 是个人离线云盘 + 工作台：运行在 Android 设备上的本地文件库，无需电脑、无需连接外网，即可在本机或局域网内浏览、预览和管理文件。
 
-v1.7 延续模块化组织：云盘、工作台、中央导入、预览与回收站等能力各自成模块，模块之间通过统一入口衔接。
+v1.8 延续模块化组织：云盘、工作台、中央导入、预览与回收站等能力各自成模块，模块之间通过统一入口衔接。
+
+## v1.8 要点
+
+- **导入后自动合并 `.part` 分片**：导入完成后，自动合并 `.part` 分片，无需手动拼接。
+- **哈希校验**：合并后进行哈希校验，确认文件完整性。
+- **缺片明示**：如有分片缺失，会明确提示缺失情况，不会静默生成不完整文件。
 
 ## v1.7 要点
 
@@ -26,58 +32,68 @@ v1.7 延续模块化组织：云盘、工作台、中央导入、预览与回收
 | --- | --- |
 | 云盘 | 本地文件库的存储、浏览与管理；`.micb` 导入直写于此 |
 | 工作台 | 日常操作的统一入口，受访问码保护 |
-| 中央导入 | 统一承接导入；无限模块缺口统一指向此处 |
-| 预览 | 文件预览与打开路由，包括 PDF 自动路由 |
-| 回收站 | 删除内容的受控查看与恢复，受访问码保护 |
+| 中央导入 | 统一接收导入内容；无限模块缺口统一指向此处；导入后自动合并 `.part` 分片并哈希校验，缺片明示 |
+| 预览 | 文件打开与路由，PDF 自动路由到合适的预览方式 |
+| 回收站 | 删除内容的受控恢复，同样受访问码保护 |
 
 ## 使用方式
 
-1. 在 Android 设备上安装并打开应用。
-2. 输入访问码进入工作台。
-3. 在云盘中浏览、预览和管理本地文件；需要导入时通过中央导入统一导入，`.micb` 加密包将流式解密并直写云盘。
-4. 删除的内容进入回收站，在访问码保护下查看或恢复。
+1. 在 Android 设备上安装并打开 gitdroid-Homelab。
+2. 使用访问码进入工作台。
+3. 通过中央导入导入 `.micb` 加密包，内容将直写云盘；如导入内容包含 `.part` 分片，导入后将自动合并并进行哈希校验，如有缺片会明确提示。
+4. 在云盘中浏览、预览和管理文件；删除的内容可在回收站中受控恢复。
+
+## 说明
+
+本应用为个人备份工具，面向离线与局域网场景设计，不依赖云端服务。
 
 ---
 
-# gitdroid-Homelab v1.7 (English)
+# gitdroid-Homelab v1.8 (English)
 
-gitdroid-Homelab is a personal offline cloud drive + workbench: a local file library running on an Android device. No computer and no internet connection are required to browse, preview, and manage files on the device or over the local network.
+gitdroid-Homelab is a personal offline cloud drive + workspace: a local file library running on an Android device. No computer and no internet connection are required to browse, preview, and manage files on the device or over the local network.
 
-v1.7 continues the modular organization: cloud drive, workbench, central import, preview, and recycle bin are separate modules connected through a unified entry point.
+v1.8 continues the modular organization: the cloud drive, workspace, central import, preview, and recycle bin are separate modules connected through a unified entry point.
 
-## v1.7 Highlights
+## What's new in v1.8
 
-- **Streaming decryption import**: `.micb` encrypted packages are decrypted and imported as a stream, written to the cloud drive while decrypting.
-- **Tiered limits**: per-file limit of 100MB; when a single package is ≤79MB, the total limit is 1.5GB; for 80–100MB, the total limit is 500MB.
-- **Recycle bin restore fix**: fixed restoring content from the recycle bin, so deleted content can be restored in a controlled way as expected.
+- **Automatic `.part` shard merging after import**: After import completes, `.part` shards are merged automatically, with no manual joining required.
+- **Hash verification**: The merged file is verified by hash to confirm its integrity.
+- **Missing shards are reported explicitly**: If any shard is missing, the app clearly reports what is missing instead of silently producing an incomplete file.
 
-## v1.6 Highlights
+## Highlights from v1.7
 
-- **Modular design**: the app is split into modules by responsibility — the cloud drive handles file storage and browsing, the workbench is the daily entry point, central import receives all imports, preview handles opening and routing files, and the recycle bin handles controlled recovery of deleted content.
-- **Unlimited-module gaps unified into central import**: gaps from the unlimited module are no longer handled separately; they all point to the central import entry.
-- **`.micb` import writes directly to the cloud drive**: importing a `.micb` encrypted package writes its contents straight into the cloud drive, with no manual intermediate step.
-- **Data centralized in `.micb` encrypted packages**: personal data is kept together in `.micb` encrypted packages for offline storage and migration.
-- **Access-code mechanism**: an access code is required to enter the workbench; the recycle bin is likewise protected by the access code, so deleted content cannot be viewed or restored without it.
-- **PDF auto-routing**: PDFs are automatically routed to an appropriate preview.
-- **Offline-first**: personal offline cloud drive and workbench in one, with no dependence on cloud services.
+- **Streaming decrypted import**: `.micb` encrypted packages are decrypted and imported in a streaming manner, writing to the cloud drive as decryption proceeds.
+- **Tiered quotas**: Single-file limit of 100MB; total limit of 1.5GB when a package is ≤79MB; total limit of 500MB for 80–100MB.
+- **Recycle-bin restore fix**: Fixed restoring content from the recycle bin, so deleted content can be restored in a controlled way.
+
+## Highlights from v1.6
+
+- **Modular design**: The app is organized by module — the cloud drive handles file storage and browsing, the workspace is the daily entry point, central import receives all imported content, the preview module handles file opening and routing, and the recycle bin handles controlled restoration of deleted content.
+- **Unlimited-module gaps unified to central import**: Gaps in the unlimited module are no longer handled in scattered places; they all point to the central import entry, which handles them centrally.
+- **`.micb` import writes directly to the cloud drive**: When importing a `.micb` encrypted package, content is written directly to the cloud drive with no manual intermediate steps.
+- **Data consolidated in `.micb` encrypted packages**: Personal data is consolidated in `.micb` encrypted packages for offline storage and migration.
+- **Access-code mechanism**: Enter the workspace with an access code; the recycle bin is protected by the same access code, so deleted content cannot be viewed or restored without it.
+- **Automatic PDF routing**: PDFs are automatically routed to an appropriate preview method when opened.
+- **Offline first**: A personal offline cloud drive and workspace in one, with no dependence on cloud services.
 
 ## Modules
 
 | Module | Responsibility |
 | --- | --- |
 | Cloud drive | Storage, browsing, and management of the local file library; `.micb` imports write directly here |
-| Workbench | Unified entry point for daily operations, protected by the access code |
-| Central import | Receives all imports; unlimited-module gaps all point here |
-| Preview | File preview and open-routing, including PDF auto-routing |
-| Recycle bin | Controlled viewing and recovery of deleted content, protected by the access code |
+| Workspace | Unified entry point for daily operations, protected by an access code |
+| Central import | Receives all imported content; unlimited-module gaps point here; automatically merges `.part` shards after import with hash verification, and reports missing shards explicitly |
+| Preview | File opening and routing; PDFs are automatically routed to an appropriate preview method |
+| Recycle bin | Controlled restoration of deleted content, also protected by an access code |
 
-## Usage
+## How to use
 
-1. Install and open the app on an Android device.
-2. Enter the access code to enter the workbench.
-3. Browse, preview, and manage local files in the cloud drive; use central import for imports — `.micb` encrypted packages are decrypted as a stream and written directly to the cloud drive.
-4. Deleted content goes to the recycle bin, where it can be viewed or restored under access-code protection.
+1. Install and open gitdroid-Homelab on an Android device.
+2. Enter the workspace with your access code.
+3. Import a `.micb` encrypted package through central import; content is written directly to the cloud drive. If the import contains `.part` shards, they are merged automatically after import and verified by hash; any missing shards are reported explicitly.
+4. Browse, preview, and manage files in the cloud drive; deleted content can be restored from the recycle bin in a controlled way.
 
-## License
+## Notes
 
-No open-source license is granted for this repository unless otherwise stated. All rights reserved. / 本仓库未授予开源许可（另有说明除外），保留所有权利。
+This app is a personal backup tool designed for offline and local-network use, with no dependence on cloud services.
